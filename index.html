@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIVAMANI — Graphic Designer & Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #05030d;
+      --bg-surface: #0b071c;
+      --bg-card: rgba(16, 11, 38, 0.72);
+      --border: rgba(108, 92, 255, 0.24);
+      --border-hover: rgba(74, 168, 255, 0.75);
+      --blue: #0b63ff;
+      --electric: #3d95ff;
+      --indigo: #3920b8;
+      --purple: #6416c9;
+      --dark-purple: #1b0738;
+      --grad-main: linear-gradient(135deg, #0b63ff 0%, #3920b8 52%, #6416c9 100%);
+      --grad-text: linear-gradient(90deg, #5cc2ff 0%, #7d68ff 48%, #c06bff 100%);
+      --text-main: #f3f4ff;
+      --text-muted: #9fa4c9;
+      --font-display: 'Orbitron', 'Chakra Petch', sans-serif;
+      --font-heading: 'Chakra Petch', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(11, 99, 255, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(100, 22, 201, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 80%, rgba(27, 7, 56, 0.55), transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle cyber grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(120, 110, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 110, 255, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 3, 13, 0.78);
+      border-bottom: 1px solid rgba(108, 92, 255, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--grad-main);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(11, 99, 255, 0.35), 0 0 18px rgba(100, 22, 201, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 34px rgba(61, 149, 255, 0.55), 0 0 28px rgba(100, 22, 201, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(16, 11, 38, 0.65);
+      border-color: var(--border);
+      color: #e6e8ff;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: rgba(25, 17, 60, 0.85);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 68px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 168, 255, 0.45);
+      background: rgba(11, 99, 255, 0.14);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #96cbff;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #48e5ff;
+      box-shadow: 0 0 10px #48e5ff;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .grad-text {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role {
+      font-family: var(--font-heading);
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      color: #d6daff;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* POSTER PHOTO CARD */
+    .photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      padding: 4px;
+      background: var(--grad-main);
+      box-shadow: 0 24px 60px rgba(11, 99, 255, 0.28), 0 16px 50px rgba(100, 22, 201, 0.35);
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0d0824;
+      position: relative;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .photo-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(5, 3, 13, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .float-tag {
+      position: absolute;
+      background: rgba(11, 7, 28, 0.92);
+      border: 1px solid rgba(92, 194, 255, 0.45);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .float-tag strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: #6bc4ff;
+    }
+
+    .tag-top { top: 22px; left: -18px; }
+    .tag-bottom { bottom: 26px; right: -16px; border-color: rgba(192, 107, 255, 0.55); }
+    .tag-bottom strong { color: #d396ff; }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: 24px 0 64px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-card .num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-card .lbl {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    section { padding: 56px 0; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 11, 38, 0.72);
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--grad-main);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(11, 99, 255, 0.35);
+    }
+
+    /* PROJECTS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 40px rgba(11, 99, 255, 0.22);
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0d0824;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-thumb img { transform: scale(1.05); }
+
+    .slide-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(5, 3, 13, 0.85);
+      border: 1px solid rgba(92, 194, 255, 0.45);
+      color: #b7dcff;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .project-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-cat {
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #77b9ff;
+    }
+
+    .project-title {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .project-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* VIDEO GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 12px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .video-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 12px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #000;
+      display: block;
+    }
+
+    .video-info {
+      padding: 12px 4px 4px;
+    }
+
+    .video-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .video-info p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* SKILLS & EXPERIENCE */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+      color: #a6cbff;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(57, 32, 184, 0.28);
+      border: 1px solid rgba(110, 96, 255, 0.35);
+      font-size: 0.84rem;
+      color: #e4e6ff;
+    }
+
+    .timeline-item {
+      border-left: 2px solid #3d95ff;
+      padding-left: 16px;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-date {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #c38dff;
+      text-transform: uppercase;
+    }
+
+    .timeline-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 2px 0 6px;
+    }
+
+    .timeline-list {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding-left: 16px;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(11, 99, 255, 0.16), rgba(100, 22, 201, 0.22));
+      border: 1px solid rgba(92, 194, 255, 0.35);
+      border-radius: 22px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(108, 92, 255, 0.16);
+      margin-top: 40px;
+    }
+
+    /* LIGHTBOX MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 2, 10, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-inner {
+      width: min(980px, 100%);
+      max-height: 92vh;
+      background: #0c0820;
+      border: 1px solid rgba(92, 194, 255, 0.38);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(108, 92, 255, 0.2);
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #05030d;
+      padding: 16px;
+      flex: 1;
+      overflow: auto;
+    }
+
+    .modal-stage img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(11, 7, 28, 0.85);
+      border: 1px solid rgba(92, 194, 255, 0.45);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .modal-prev { left: 16px; }
+    .modal-next { right: 16px; }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-top: 1px solid rgba(108, 92, 255, 0.2);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .tag-top { left: 8px; }
+      .tag-bottom { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">SHIVAMANI.</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#videos">Video Edits</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary" style="padding:9px 16px;font-size:0.8rem;">Hire Me</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span> Available for Remote &amp; Full-Time Roles</div>
+          <h1><span class="grad-text">SHIVAMANI</span></h1>
+          <div class="hero-role">Graphic Designer &amp; Video Editor</div>
+          <p>
+            Creative Graphic Designer, Social Media Branding Specialist &amp; High-Retention Video Editor with
+            <strong>3.5+ years</strong> of experience. Delivering daily vertical Reels at 1080×1920 @ 59.94 fps,
+            high-CTR A/B/C thumbnails, modern UI designs, editorial magazine covers, posters, and brand identities
+            for creators, agencies, and businesses.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Work</a>
+            <a href="#videos" class="btn btn-outline">Video Edits</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="photo-wrap">
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="assets/shivamani_profile.jpeg" alt="Shivamani Profile Photo" />
+            </div>
+            <div class="float-tag tag-top">
+              <strong>3.5+ Yrs</strong>
+              Experience
+            </div>
+            <div class="float-tag tag-bottom">
+              <strong>60+ / Mo</strong>
+              Reels &amp; Designs
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="num">3.5+</div>
+          <div class="lbl">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">65+</div>
+          <div class="lbl">Portfolio Assets</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">60+</div>
+          <div class="lbl">Reels Produced / Month</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">18+</div>
+          <div class="lbl">Curated Projects</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="grad-text">Selected Projects</span></h2>
+          <p class="section-sub">Click any project card to view all slides in full resolution inside the gallery viewer.</p>
+        </div>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Web Pages">Web Pages</button>
+        <button class="filter-btn" data-filter="Mobile Apps">Mobile Apps</button>
+        <button class="filter-btn" data-filter="Posters">Posters</button>
+        <button class="filter-btn" data-filter="Magazine Covers">Magazine Covers</button>
+        <button class="filter-btn" data-filter="Visiting Cards">Visiting Cards</button>
+        <button class="filter-btn" data-filter="Branding & Logos">Branding &amp; Logos</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- VIDEO EDITS -->
+    <section id="videos">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="grad-text">Video Edits Showcase</span></h2>
+          <p class="section-sub">Before/After podcast edits, kinetic captions, motion graphics &amp; short-form retention cuts.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls preload="metadata" src="Video_Edits/New%20folder/01%20(1).mp4"></video>
+          <div class="video-info">
+            <h3>Video Edit — 01</h3>
+            <p>Dynamic pacing, captions &amp; SFX sync</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls preload="metadata" src="Video_Edits/New%20folder/01%20(2).mp4"></video>
+          <div class="video-info">
+            <h3>Video Edit — 02</h3>
+            <p>Motion graphics + sound design polish</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls preload="metadata" src="Video_Edits/New%20folder/01%20(3).mp4"></video>
+          <div class="video-info">
+            <h3>Video Edit — 03</h3>
+            <p>High-retention hook &amp; visual callouts</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls preload="metadata" src="Video_Edits/New%20folder/01%20(4).mp4"></video>
+          <div class="video-info">
+            <h3>Video Edit — 04</h3>
+            <p>Color grade, zoom keyframes &amp; flow</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="grad-text">Skills &amp; Toolstack</span></h2>
+          <p class="section-sub">Dual-specialist workflow combining visual design precision and high-speed video production.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Graphic Design &amp; Branding</h3>
+          <p class="section-sub">High-CTR social visuals, print/digital creatives, and cohesive brand identity kits.</p>
+          <div class="chip-group">
+            <span class="chip">Adobe Photoshop</span>
+            <span class="chip">Illustrator (Basics)</span>
+            <span class="chip">Canva</span>
+            <span class="chip">Figma</span>
+            <span class="chip">AI Image Generation</span>
+            <span class="chip">YouTube Thumbnails (A/B/C)</span>
+            <span class="chip">Posters &amp; Flyers</span>
+            <span class="chip">Magazine Covers</span>
+            <span class="chip">Visiting Cards</span>
+            <span class="chip">Web &amp; App UI</span>
+            <span class="chip">Color Grading &amp; Cutouts</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Video Editing &amp; AI Pipeline</h3>
+          <p class="section-sub">Broadcast-ready vertical Reels, YouTube Shorts, podcasts &amp; AI-accelerated post-production.</p>
+          <div class="chip-group">
+            <span class="chip">Premiere Pro Workflows</span>
+            <span class="chip">After Effects</span>
+            <span class="chip">DaVinci Resolve</span>
+            <span class="chip">CapCut</span>
+            <span class="chip">FFmpeg Automation</span>
+            <span class="chip">Kinetic Subtitles</span>
+            <span class="chip">Hook Pacing</span>
+            <span class="chip">SFX / BGM Mixing</span>
+            <span class="chip">Voice Cleanup</span>
+            <span class="chip">AI B-Roll &amp; Script-to-Video</span>
+            <span class="chip">1080×1920 @ 59.94 fps</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="grad-text">Experience &amp; Education</span></h2>
+          <p class="section-sub">Key career highlights, background &amp; availability.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Work Experience</h3>
+          <div class="timeline-item">
+            <div class="timeline-date">2022 – Present</div>
+            <div class="timeline-title">Lead Editor &amp; Graphic Designer — Creator &amp; Brand Projects</div>
+            <ul class="timeline-list">
+              <li>Produced &amp; edited daily vertical Reels/Shorts at 1080×1920 @ 59.94 fps with sharp hooks and high retention.</li>
+              <li>Designed daily A/B/C high-CTR thumbnail concepts engineered for mobile readability.</li>
+              <li>Built an AI-assisted post-production pipeline for scripting, captions, B-roll &amp; export QA.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2022 – Present</div>
+            <div class="timeline-title">Independent Graphic Designer &amp; Video Editor — Freelance (India / Remote)</div>
+            <ul class="timeline-list">
+              <li>Delivered Instagram carousels, posters, brand kits, brochures, and UI concepts across diverse clients.</li>
+              <li>Edited talking-head podcasts, promo ads, and explainer videos with kinetic text &amp; color grading.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Education &amp; Details</h3>
+          <div class="timeline-item">
+            <div class="timeline-date">Degree</div>
+            <div class="timeline-title">B.Sc. in Computer Science</div>
+            <p class="section-sub">Computer Science &amp; Technology</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Languages</div>
+            <div class="timeline-title">English · Telugu · Kannada · Hindi</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Availability</div>
+            <div class="timeline-title">Remote &amp; Full-Time Roles</div>
+            <p class="section-sub">Open to full-time positions, monthly retainers (15–60 videos/month), thumbnail packs, ad creatives &amp; brand kits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2 class="section-title"><span class="grad-text">Let's Build Something Iconic</span></h2>
+        <p class="section-sub" style="max-width:560px;margin:8px auto 0;">
+          Ready for high-converting graphic designs, brand identities, or daily high-retention video edits? Reach out directly.
+        </p>
+        <div class="contact-grid">
+          <a href="mailto:shivamanimokka@gmail.com" class="btn btn-primary">shivamanimokka@gmail.com</a>
+          <a href="tel:+918008323196" class="btn btn-outline">+91 8008323196</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 SHIVAMANI — Graphic Designer &amp; Video Editor · Remote &amp; Full-Time (India)
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal" id="lightbox">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Project Title</div>
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="modal-stage">
+        <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous">‹</button>
+        <img id="modalImg" src="" alt="Project Slide" />
+        <button class="modal-nav modal-next" id="modalNext" aria-label="Next">›</button>
+      </div>
+      <div class="modal-foot">
+        <span id="modalCat">Category</span>
+        <span id="modalCounter">1 / 1</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      // WEB PAGES
+      {
+        title: "Web Concept — Series A",
+        category: "Web Pages",
+        desc: "Multi-screen modern web interface layout",
+        images: ["Web_Pages/a1.jpg", "Web_Pages/a2.jpg"]
+      },
+      {
+        title: "Web Concept — Standalone UI",
+        category: "Web Pages",
+        desc: "Featured single-page web design concept",
+        images: ["Web_Pages/a3.jpg"]
+      },
+      {
+        title: "Web Concept — Series B",
+        category: "Web Pages",
+        desc: "Responsive landing & showcase pages",
+        images: ["Web_Pages/b1.webp", "Web_Pages/b2.webp", "Web_Pages/b3.webp", "Web_Pages/b4.webp"]
+      },
+      {
+        title: "Web Concept — Series C",
+        category: "Web Pages",
+        desc: "Clean editorial web UI presentation",
+        images: ["Web_Pages/c1.webp", "Web_Pages/c2.webp", "Web_Pages/c3.webp"]
+      },
+      {
+        title: "Web Concept — Series D",
+        category: "Web Pages",
+        desc: "Product & portfolio web page frames",
+        images: ["Web_Pages/p1.webp", "Web_Pages/p2.webp", "Web_Pages/p3.webp"]
+      },
+
+      // MOBILE APPS
+      {
+        title: "Digital Banking Mobile App",
+        category: "Mobile Apps",
+        desc: "Complete multi-screen fintech app UI/UX",
+        images: [
+          "Mobile_Apps/00.webp", "Mobile_Apps/01.webp", "Mobile_Apps/03.webp",
+          "Mobile_Apps/04.webp", "Mobile_Apps/05.webp", "Mobile_Apps/06.webp", "Mobile_Apps/07.webp"
+        ]
+      },
+      {
+        title: "Mobile App Showcase — 01",
+        category: "Mobile Apps",
+        desc: "Modern mobile UI concept screens",
+        images: ["Mobile_Apps/P_01.jpg", "Mobile_Apps/P_02.jpg"]
+      },
+      {
+        title: "Mobile App Showcase — 02",
+        category: "Mobile Apps",
+        desc: "Standalone mobile interface design",
+        images: ["Mobile_Apps/P_03.jpg"]
+      },
+      {
+        title: "Mobile App Showcase — 03",
+        category: "Mobile Apps",
+        desc: "Multi-screen interactive app layout",
+        images: ["Mobile_Apps/P_04.jpg", "Mobile_Apps/P_05.jpg", "Mobile_Apps/P_06.jpg"]
+      },
+      {
+        title: "Tech & Headset App UI",
+        category: "Mobile Apps",
+        desc: "Audio accessories mobile shopping concept",
+        images: ["Mobile_Apps/P_07.jpg"]
+      },
+      {
+        title: "Pet & Dog Store App UI",
+        category: "Mobile Apps",
+        desc: "Friendly pet care & shopping interface",
+        images: ["Mobile_Apps/P_08.jpg"]
+      },
+
+      // POSTERS
+      {
+        title: "Cars & Automotive Posters",
+        category: "Posters",
+        desc: "High-impact automotive & bold typography posters",
+        images: [
+          "Posters/01 (1).webp", "Posters/01 (4).webp", "Posters/01 (6).webp", "Posters/01 (7).webp"
+        ]
+      },
+      {
+        title: "Products",
+        category: "Posters",
+        desc: "Product campaign & promotional poster designs",
+        images: [
+          "Posters/01 (2).webp", "Posters/01 (3).webp"
+        ]
+      },
+      {
+        title: "Food Poster Series",
+        category: "Posters",
+        desc: "Promotional food & restaurant campaign posters",
+        images: [
+          "Posters/01 (5).webp", "Posters/01 (8).webp", "Posters/01 (9).webp", "Posters/01 (10).webp", "Posters/01 (11).webp"
+        ]
+      },
+      {
+        title: "Recent Edit — Christmas Posters",
+        category: "Posters",
+        desc: "Latest festive holiday campaign poster designs",
+        images: [
+          "Posters/01 (12).webp", "Posters/01 (13).webp", "Posters/01 (14).webp"
+        ]
+      },
+
+      // MAGAZINE COVERS
+      {
+        title: "Editorial Magazine Cover 01",
+        category: "Magazine Covers",
+        desc: "Bold fashion & portrait cover art direction",
+        images: ["Magazine_Covers/_01 (1).jpg"]
+      },
+      {
+        title: "Editorial Magazine Cover 02",
+        category: "Magazine Covers",
+        desc: "Modern lifestyle serif typography cover",
+        images: ["Magazine_Covers/_01 (1).webp"]
+      },
+      {
+        title: "Editorial Magazine Cover 03",
+        category: "Magazine Covers",
+        desc: "Executive luxury issue cover design",
+        images: ["Magazine_Covers/_01 (2).jpg"]
+      },
+      {
+        title: "Editorial Magazine Cover 04",
+        category: "Magazine Covers",
+        desc: "Classic high-fashion masthead composition",
+        images: ["Magazine_Covers/_01 (3).jpg"]
+      },
+      {
+        title: "Editorial Magazine Cover 05",
+        category: "Magazine Covers",
+        desc: "Minimal red-accent statement cover",
+        images: ["Magazine_Covers/_01 (4).jpg"]
+      },
+      {
+        title: "Architecture & Design Cover 06",
+        category: "Magazine Covers",
+        desc: "Clean architectural editorial layout",
+        images: ["Magazine_Covers/_01 (5).jpg"]
+      },
+
+      // VISITING CARDS
+      {
+        title: "Business Card — 01",
+        category: "Visiting Cards",
+        desc: "Minimal dual-tone print-ready card",
+        images: ["Visiting_Cards/01 (1).jpg"]
+      },
+      {
+        title: "Business Card — 02",
+        category: "Visiting Cards",
+        desc: "Luxury foil-accent brand card",
+        images: ["Visiting_Cards/01 (1).webp"]
+      },
+      {
+        title: "Business Card — 03",
+        category: "Visiting Cards",
+        desc: "Corporate medical identity card",
+        images: ["Visiting_Cards/01 (2).jpg"]
+      },
+
+      // BRANDING & LOGOS
+      {
+        title: "Brand Identity Showcase 01",
+        category: "Branding & Logos",
+        desc: "Logo mark, color palette & mockups",
+        images: ["Branding_And_Logos/_01 (1).jpg"]
+      },
+      {
+        title: "Brand Identity Showcase 02",
+        category: "Branding & Logos",
+        desc: "Packaging, typography & visual system",
+        images: ["Branding_And_Logos/_01 (2).jpg"]
+      },
+      {
+        title: "Logo Concept — 01",
+        category: "Branding & Logos",
+        desc: "Brand mark & visual identity study",
+        images: ["Branding_And_Logos/_01 (1).png"]
+      },
+      {
+        title: "Logo Concept — 02",
+        category: "Branding & Logos",
+        desc: "Brand mark & visual identity study",
+        images: ["Branding_And_Logos/_01 (2).png"]
+      },
+      {
+        title: "Logo Concept — 03",
+        category: "Branding & Logos",
+        desc: "Brand mark & visual identity study",
+        images: ["Branding_And_Logos/_01 (3).png"]
+      },
+      {
+        title: "Logo Concept — 04",
+        category: "Branding & Logos",
+        desc: "Brand mark & visual identity study",
+        images: ["Branding_And_Logos/_01 (4).png"]
+      }
+    ];
+
+    const categoryOrder = [
+      "Web Pages",
+      "Mobile Apps",
+      "Posters",
+      "Magazine Covers",
+      "Visiting Cards",
+      "Branding & Logos"
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function createCard(p) {
+      const card = document.createElement("article");
+      card.className = "project-card";
+      card.innerHTML = `
+        <div class="project-thumb">
+          <img src="${p.images[0]}" alt="${p.title}" loading="lazy" />
+          <span class="slide-pill">${p.images.length} ${p.images.length === 1 ? "Slide" : "Slides"}</span>
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-cat">${p.category}</div>
+            <div class="project-title">${p.title}</div>
+          </div>
+          <div class="project-meta">${p.desc}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => openModal(p));
+      return card;
+    }
+
+    function renderProjects(filter = "all") {
+      grid.innerHTML = "";
+      if (filter === "all") {
+        grid.style.display = "block";
+        categoryOrder.forEach((cat) => {
+          const items = projects.filter(p => p.category === cat);
+          if (!items.length) return;
+          const wrap = document.createElement("div");
+          wrap.style.marginBottom = "42px";
+          const heading = document.createElement("h3");
+          heading.textContent = cat;
+          heading.style.cssText = "font-family:var(--font-display);font-size:1.15rem;letter-spacing:0.08em;text-transform:uppercase;color:#9fcaff;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid rgba(108,92,255,0.28);";
+          wrap.appendChild(heading);
+          const subGrid = document.createElement("div");
+          subGrid.className = "projects-grid";
+          items.forEach(p => subGrid.appendChild(createCard(p)));
+          wrap.appendChild(subGrid);
+          grid.appendChild(wrap);
+        });
+      } else {
+        grid.style.display = "grid";
+        const list = projects.filter(p => p.category === filter);
+        list.forEach(p => grid.appendChild(createCard(p)));
+      }
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Lightbox logic
+    const modal = document.getElementById("lightbox");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalImg = document.getElementById("modalImg");
+    const modalCat = document.getElementById("modalCat");
+    const modalCounter = document.getElementById("modalCounter");
+    const modalPrev = document.getElementById("modalPrev");
+    const modalNext = document.getElementById("modalNext");
+    const modalClose = document.getElementById("modalClose");
+
+    let activeProject = null;
+    let slideIndex = 0;
+
+    function openModal(project) {
+      activeProject = project;
+      slideIndex = 0;
+      updateModal();
+      modal.classList.add("open");
+    }
+
+    function updateModal() {
+      if (!activeProject) return;
+      modalTitle.textContent = activeProject.title;
+      modalCat.textContent = activeProject.category;
+      modalImg.src = activeProject.images[slideIndex];
+      modalCounter.textContent = `${slideIndex + 1} / ${activeProject.images.length}`;
+      const showNav = activeProject.images.length > 1;
+      modalPrev.style.display = showNav ? "block" : "none";
+      modalNext.style.display = showNav ? "block" : "none";
+    }
+
+    modalPrev.addEventListener("click", () => {
+      if (!activeProject) return;
+      slideIndex = (slideIndex - 1 + activeProject.images.length) % activeProject.images.length;
+      updateModal();
+    });
+
+    modalNext.addEventListener("click", () => {
+      if (!activeProject) return;
+      slideIndex = (slideIndex + 1) % activeProject.images.length;
+      updateModal();
+    });
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") modal.classList.remove("open");
+      if (e.key === "ArrowLeft") modalPrev.click();
+      if (e.key === "ArrowRight") modalNext.click();
+    });
+
+    renderProjects("all");
+  </script>
+</body>
+</html>
