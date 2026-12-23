@@ -1218,7 +1218,7 @@
       card.className = "project-card";
       card.innerHTML = `
         <div class="project-thumb">
-          <img src="${p.images[0]}" alt="${p.title}" loading="lazy" />
+          <img src="${encodeURI(p.images[0])}" alt="${p.title}" decoding="async" />
           <span class="slide-pill">${p.images.length} ${p.images.length === 1 ? "Slide" : "Slides"}</span>
         </div>
         <div class="project-body">
@@ -1291,7 +1291,7 @@
       if (!activeProject) return;
       modalTitle.textContent = activeProject.title;
       modalCat.textContent = activeProject.category;
-      modalImg.src = activeProject.images[slideIndex];
+      modalImg.src = encodeURI(activeProject.images[slideIndex]);
       modalCounter.textContent = `${slideIndex + 1} / ${activeProject.images.length}`;
       const showNav = activeProject.images.length > 1;
       modalPrev.style.display = showNav ? "block" : "none";
